@@ -46,7 +46,7 @@ export function Cursor() {
       gsap.to(r, {
         scale: t ? (text ? 2.6 : 1.7) : 1,
         backgroundColor: text ? "rgba(163,22,50,0.92)" : "rgba(163,22,50,0)",
-        borderColor: text ? "rgba(163,22,50,0)" : "rgba(232,106,37,0.9)",
+        borderColor: text ? "rgba(163,22,50,0)" : "rgba(194,155,89,0.9)",
         duration: 0.4,
         ease: "power3.out",
       });

@@ -135,7 +135,7 @@ export function Navbar() {
               width={500}
               height={206}
               priority
-              className="h-11 w-auto shrink-0 object-contain transition-transform duration-500 group-hover:scale-105 sm:h-12"
+              className="h-14 w-auto shrink-0 object-contain transition-transform duration-500 group-hover:scale-105 sm:h-16 lg:h-[74px]"
             />
           </TLink>
 
