@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { gsap, scroller } from "@/lib/gsap";
+import { gsap, useGSAP, MQ, intro, scroller } from "@/lib/gsap";
 import { site, navigation, reserveHref, orderHref } from "@/config/site";
 import { getImage } from "@/content/images";
 import { TLink } from "@/components/ui/TLink";
@@ -26,6 +26,26 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeImg, setActiveImg] = useState<string>(navigation[0].image);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const el = headerRef.current;
+      if (!el) return;
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        const items = el.querySelectorAll("[data-header-reveal]");
+        return intro.onDone(() => {
+          gsap.fromTo(
+            items,
+            { y: -16, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.08, ease: "power3.out" },
+          );
+        });
+      });
+    },
+    { scope: headerRef },
+  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48);
@@ -111,6 +131,7 @@ export function Navbar() {
       </a>
 
       <header
+        ref={headerRef}
         className={cn(
           "fixed inset-x-0 top-0 z-[92] transition-all duration-500",
           open
@@ -126,6 +147,7 @@ export function Navbar() {
           {/* Left: Logo */}
           <TLink
             href="/"
+            data-header-reveal
             aria-label={`${site.name} — ${site.descriptor}`}
             className="group flex items-center justify-self-start"
           >
@@ -140,7 +162,7 @@ export function Navbar() {
           </TLink>
 
           {/* Centre: Desktop quick navigation (perfectly centered in the header) */}
-          <nav aria-label="Primary" className="hidden items-center justify-center gap-5 whitespace-nowrap xl:flex 2xl:gap-7">
+          <nav data-header-reveal aria-label="Primary" className="hidden items-center justify-center gap-5 whitespace-nowrap xl:flex 2xl:gap-7">
             {navigation.map((item) => {
               const active = pathname === item.href;
               return (
@@ -165,7 +187,7 @@ export function Navbar() {
           </nav>
 
           {/* Right: CTAs + Full-screen menu button */}
-          <div className="flex items-center justify-end gap-2.5 justify-self-end whitespace-nowrap sm:gap-3.5">
+          <div data-header-reveal className="flex items-center justify-end gap-2.5 justify-self-end whitespace-nowrap sm:gap-3.5">
             <TLink
               href={orderHref}
               className={cn(
