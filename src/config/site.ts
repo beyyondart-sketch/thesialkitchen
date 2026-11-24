@@ -11,16 +11,16 @@ export type DayHours = { day: string; short: string; open: string | null; close:
 
 export const site = {
   /** Brand */
-  name: "Star Of India",
+  name: "Spice Affair",
   descriptor: "An Indian Dining Experience",
   /** Word used in the decorative script logo flourish */
-  scriptWord: "Star Of India",
+  scriptWord: "Spice Affair",
   tagline: "India, Served Beautifully.",
   closingLine: "Come Hungry. Leave with a Story.",
   description:
-    "Star Of India is a contemporary Indian dining room celebrating timeless traditions, extraordinary flavours and the art of Indian hospitality. Reserve your table for an evening to remember.",
+    "Spice Affair is a contemporary Indian dining room celebrating timeless traditions, extraordinary flavours and the art of Indian hospitality. Reserve your table for an evening to remember.",
   /** Public URL — override with NEXT_PUBLIC_SITE_URL in production */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.starofindia-restaurant.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.spiceaffair-restaurant.com",
   locale: "en_GB",
   currency: "GBP",
   currencySymbol: "£",
@@ -34,8 +34,8 @@ export const site = {
     country: "GB",
     phone: "+44 20 0000 0000",
     phoneDisplay: "+44 (0)20 0000 0000",
-    email: "hello@starofindia-restaurant.com",
-    eventsEmail: "events@starofindia-restaurant.com",
+    email: "hello@spiceaffair-restaurant.com",
+    eventsEmail: "events@spiceaffair-restaurant.com",
     /** Used for the embedded map and the "Get Directions" button */
     mapQuery: "Soho, London",
     geo: { latitude: 51.5136, longitude: -0.1365 },
@@ -76,7 +76,7 @@ export const site = {
 
   social: {
     instagram: "https://www.instagram.com/",
-    instagramHandle: "@starofindia.dining",
+    instagramHandle: "@spiceaffair.dining",
     facebook: "https://www.facebook.com/",
     tiktok: "",
   },

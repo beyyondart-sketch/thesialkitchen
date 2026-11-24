@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   keywords: [
     "Indian restaurant",
     "luxury Indian dining",
-    "Star Of India",
+    "Spice Affair",
     "contemporary Indian cuisine",
     "tandoor",
     "Hyderabadi biryani",
