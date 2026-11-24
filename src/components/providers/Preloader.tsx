@@ -85,9 +85,9 @@ export function Preloader() {
       <div data-curtain="r" className="absolute inset-y-0 right-0 w-1/2 bg-cherry" />
       <div className="grain-local" />
       <div data-inner className="relative flex h-full flex-col items-center justify-center px-6">
-        <div className="relative flex h-[min(62vh,440px)] w-[min(64vw,310px)] items-center justify-center">
+        <div className="relative flex h-[min(62vh,440px)] w-[min(64vw,310px)] items-center justify-center px-6">
           <ArchOutline className="absolute inset-0 h-full w-full text-cream/90" strokeWidth={1} />
-          <div className="relative mt-16 flex flex-col items-center text-center">
+          <div className="relative mt-8 flex flex-col items-center text-center">
             <span className="line-mask">
               <span data-logo className="font-display text-3xl uppercase tracking-[0.08em] sm:text-4xl">
                 {site.name}

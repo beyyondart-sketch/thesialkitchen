@@ -114,20 +114,20 @@ export function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-[92] transition-all duration-500",
           open
-            ? "bg-transparent text-cream"
+            ? "bg-transparent text-cream py-4"
             : scrolled
-              ? "border-b border-cocoa/10 bg-cream/92 text-cocoa backdrop-blur-md py-3.5"
+              ? "border-b border-cocoa/10 bg-cream/95 text-cocoa backdrop-blur-md py-3"
               : isDarkTop
-                ? "bg-transparent text-cream py-6"
-                : "bg-transparent text-cocoa py-6",
+                ? "bg-transparent text-cream py-5"
+                : "bg-transparent text-cocoa py-5",
         )}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-[auto_1fr] items-center gap-4 px-5 sm:px-8 lg:px-12 xl:grid-cols-[1fr_auto_1fr]">
           {/* Left: Logo */}
           <TLink
             href="/"
             aria-label={`${site.name} — ${site.descriptor}`}
-            className="group flex items-center"
+            className="group flex items-center justify-self-start"
           >
             <Image
               src="/logo.png"
@@ -135,12 +135,12 @@ export function Navbar() {
               width={500}
               height={206}
               priority
-              className="h-14 w-auto shrink-0 object-contain transition-transform duration-500 group-hover:scale-105 sm:h-16 lg:h-[74px]"
+              className="h-12 w-auto shrink-0 object-contain transition-transform duration-500 group-hover:scale-105 sm:h-14 lg:h-16"
             />
           </TLink>
 
-          {/* Centre: Desktop quick navigation + Full Index trigger */}
-          <nav aria-label="Primary" className="hidden items-center gap-7 xl:flex">
+          {/* Centre: Desktop quick navigation (perfectly centered in the header) */}
+          <nav aria-label="Primary" className="hidden items-center justify-center gap-5 whitespace-nowrap xl:flex 2xl:gap-7">
             {navigation.map((item) => {
               const active = pathname === item.href;
               return (
@@ -148,7 +148,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative py-1 text-[0.66rem] font-semibold uppercase tracking-[0.26em] transition-opacity duration-300",
+                    "relative whitespace-nowrap py-1 text-[0.64rem] font-semibold uppercase tracking-[0.22em] transition-opacity duration-300 2xl:text-[0.66rem] 2xl:tracking-[0.26em]",
                     active ? "opacity-100" : "opacity-75 hover:opacity-100",
                   )}
                 >
@@ -165,11 +165,11 @@ export function Navbar() {
           </nav>
 
           {/* Right: CTAs + Full-screen menu button */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center justify-end gap-2.5 justify-self-end whitespace-nowrap sm:gap-3.5">
             <TLink
               href={orderHref}
               className={cn(
-                "hidden border px-4 py-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.26em] transition-colors duration-300 md:inline-flex",
+                "hidden whitespace-nowrap border px-3.5 py-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.24em] transition-colors duration-300 md:inline-flex xl:hidden 2xl:inline-flex",
                 open || isDarkTop
                   ? "border-cream/35 text-cream hover:border-cream hover:bg-cream hover:text-cocoa"
                   : "border-cocoa/25 text-cocoa hover:border-cocoa hover:bg-cocoa hover:text-cream",
@@ -181,7 +181,7 @@ export function Navbar() {
             <TLink
               href={reserveHref}
               className={cn(
-                "inline-flex items-center gap-2 px-4 py-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.26em] transition-colors duration-300 sm:px-5",
+                "inline-flex items-center gap-2 whitespace-nowrap px-4 py-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.24em] transition-colors duration-300 sm:px-5",
                 open
                   ? "bg-cream text-cherry hover:bg-ember hover:text-cream"
                   : "bg-cherry text-cream hover:bg-ember",

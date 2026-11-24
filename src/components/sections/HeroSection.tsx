@@ -115,7 +115,7 @@ export function HeroSection() {
       </div>
 
       {/* Main editorial grid */}
-      <div className="relative mx-auto grid min-h-dvh max-w-[1440px] grid-cols-1 items-center gap-10 px-6 pb-20 pt-28 sm:px-10 lg:grid-cols-12 lg:gap-6 lg:px-14 lg:pb-24 lg:pt-32">
+      <div className="relative mx-auto grid min-h-dvh max-w-[1440px] grid-cols-1 items-center gap-10 px-6 pb-24 pt-32 sm:px-10 lg:grid-cols-12 lg:gap-6 lg:px-14 lg:pb-28 lg:pt-40">
         {/* Left column: overlapping editorial headline */}
         <div className="relative z-20 lg:col-span-7">
           <div data-hero-eyebrow className="mb-6 flex items-center gap-4">
