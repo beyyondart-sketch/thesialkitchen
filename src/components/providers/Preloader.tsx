@@ -97,6 +97,13 @@ export function Preloader() {
 
       let seen = false;
       try {
+        const navEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+        const isReload = navEntry?.type === "reload";
+        const forceIntro = new URLSearchParams(window.location.search).has("intro");
+        if (isReload || forceIntro) {
+          sessionStorage.removeItem(SESSION_KEY);
+          html.classList.remove("intro-seen");
+        }
         seen = sessionStorage.getItem(SESSION_KEY) === "1";
       } catch {}
 
