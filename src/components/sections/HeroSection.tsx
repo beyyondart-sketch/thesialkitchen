@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { gsap, useGSAP, MQ, intro } from "@/lib/gsap";
+import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { site, reserveHref } from "@/config/site";
 import { images } from "@/content/images";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -28,25 +28,31 @@ export function HeroSection() {
       const mm = gsap.matchMedia();
 
       mm.add(MQ.motion, () => {
-        const play = () => {
-          gsap
-            .timeline({ defaults: { ease: "power4.out" } })
-            .from(el.querySelectorAll("[data-hero-eyebrow]"), { y: 18, autoAlpha: 0, duration: 0.9 })
-            .from(
-              el.querySelectorAll("[data-hero-line]"),
-              { yPercent: 115, rotate: 1.5, duration: 1.25, stagger: 0.11 },
-              "-=0.6",
-            )
-            .from(el.querySelectorAll("[data-hero-copy]"), { y: 24, autoAlpha: 0, duration: 1, stagger: 0.1 }, "-=0.75")
-            .fromTo(
-              el.querySelector("[data-hero-img]"),
-              { scale: 1.12 },
-              { scale: 1.02, duration: 2.6, ease: "power2.out" },
-              0.1,
-            );
-        };
-
-        const cleanup = intro.onDone(play);
+        gsap
+          .timeline({ defaults: { ease: "power4.out" } })
+          .fromTo(
+            el.querySelectorAll("[data-hero-eyebrow]"),
+            { y: 18, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 0.9 },
+          )
+          .fromTo(
+            el.querySelectorAll("[data-hero-line]"),
+            { yPercent: 115, rotate: 1.5 },
+            { yPercent: 0, rotate: 0, duration: 1.2, stagger: 0.1 },
+            "-=0.6",
+          )
+          .fromTo(
+            el.querySelectorAll("[data-hero-copy]"),
+            { y: 24, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 1, stagger: 0.1 },
+            "-=0.75",
+          )
+          .fromTo(
+            el.querySelector("[data-hero-img]"),
+            { scale: 1.12 },
+            { scale: 1.02, duration: 2.4, ease: "power2.out" },
+            0,
+          );
 
         // Slow cinematic Ken-Burns + scroll parallax
         gsap.to(el.querySelector("[data-hero-img]"), {
@@ -72,8 +78,6 @@ export function HeroSection() {
             scrub: true,
           },
         });
-
-        return cleanup;
       });
     },
     { scope: root },

@@ -34,11 +34,11 @@ export function Reveal({
         gsap.from(targets, {
           y,
           autoAlpha: 0,
-          duration: 1.2,
+          duration: 1.1,
           ease: "power3.out",
           delay,
           stagger,
-          scrollTrigger: { trigger: el, start, toggleActions: "play none none reverse" },
+          scrollTrigger: { trigger: el, start, toggleActions: "play none none none", once: true },
         });
       });
     },
@@ -124,9 +124,9 @@ export function MaskReveal({
       }[direction];
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start, toggleActions: "play none none reverse" }, delay });
-        tl.fromTo(el, { clipPath: from }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut" });
-        if (inner) tl.fromTo(inner, { scale: 1.25 }, { scale: 1, duration: 2, ease: "power3.out" }, 0.1);
+        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start, toggleActions: "play none none none", once: true }, delay });
+        tl.fromTo(el, { clipPath: from }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.out" });
+        if (inner) tl.fromTo(inner, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: "power3.out" }, 0.05);
       });
     },
     { scope: ref },

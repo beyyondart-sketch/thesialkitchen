@@ -523,12 +523,12 @@ export type Signature = { menuId: string; categoryId: string; image?: ImageKey; 
 export const signatures: Signature[] = [
   { menuId: "butter-chicken", categoryId: "curries", image: "dish-butter-chicken", story: "Tomatoes, fenugreek and cultured butter — slow-simmered until silk." },
   { menuId: "tandoori-chicken", categoryId: "tandoor", image: "dish-tandoori-chicken", story: "A night in yoghurt and Kashmiri chilli, then the fierce kiss of clay." },
-  { menuId: "hyderabadi-biryani", categoryId: "biryani", story: "Sealed with dough, cooked on dum, opened at your table in a cloud of saffron." },
-  { menuId: "dal-makhani", categoryId: "vegetarian", story: "Twenty-four hours over embers. Patience you can taste." },
+  { menuId: "hyderabadi-biryani", categoryId: "biryani", image: "dish-biryani", story: "Sealed with dough, cooked on dum, opened at your table in a cloud of saffron." },
+  { menuId: "dal-makhani", categoryId: "vegetarian", image: "dish-dal-makhani", story: "Twenty-four hours over embers. Patience you can taste." },
   { menuId: "paneer-tikka", categoryId: "tandoor", image: "dish-paneer-tikka", story: "House-pressed paneer with the smoke of charred peppers." },
   { menuId: "rogan-josh", categoryId: "curries", image: "dish-rogan-josh", story: "The crimson pride of Kashmir, coloured with ratan jot root." },
   { menuId: "garlic-naan", categoryId: "breads", image: "dish-garlic-naan", story: "Blistered in the tandoor, brushed with roasted garlic butter." },
-  { menuId: "gulab-jamun", categoryId: "desserts", story: "Warm rose-scented dumplings — the sweetest way to say goodnight." },
+  { menuId: "gulab-jamun", categoryId: "desserts", image: "dish-gulab-jamun", story: "Warm rose-scented dumplings — the sweetest way to say goodnight." },
 ];
 
 export const findMenuItem = (id: string) => {

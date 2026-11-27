@@ -39,7 +39,7 @@ export function TestimonialsSection() {
         <div className="flex flex-col items-center text-center">
           <Lotus className="h-12 w-20 text-ember" />
           <p className="eyebrow mt-4 text-cherry">
-            {hasGenuineReviews ? "Words from Our Guests" : `The ${site.name} Vow · Hospitality Principles`}
+            {hasGenuineReviews ? "Words from Our Guests" : `${site.name} Vow · Hospitality Principles`}
           </p>
           <RevealText as="h2" id="testimonials-heading" className="display-md mt-3 text-cherry">
             {hasGenuineReviews ? "Voices Around the Table." : "Four Promises We Keep Every Evening."}

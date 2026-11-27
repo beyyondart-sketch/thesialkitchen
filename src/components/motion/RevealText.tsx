@@ -55,12 +55,12 @@ export function RevealText({
             const tween = gsap.from(targets, {
               yPercent: 115,
               rotate: split === "chars" ? 6 : 1.5,
-              duration: split === "chars" ? 1 : 1.25,
+              duration: split === "chars" ? 1 : 1.15,
               ease: "power4.out",
-              stagger: stagger ?? (split === "chars" ? 0.025 : split === "words" ? 0.05 : 0.11),
+              stagger: stagger ?? (split === "chars" ? 0.025 : split === "words" ? 0.05 : 0.1),
               delay,
               paused: immediate,
-              scrollTrigger: immediate ? undefined : { trigger: el, start, toggleActions: "play none none reverse" },
+              scrollTrigger: immediate ? undefined : { trigger: el, start, toggleActions: "play none none none", once: true },
             });
             if (immediate) cleanupIntro = intro.onDone(() => tween.play());
             return tween;

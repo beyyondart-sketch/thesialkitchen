@@ -77,7 +77,7 @@ export function Footer() {
             <form action={action} className="space-y-3" noValidate>
               <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
               <label htmlFor="footer-email" className="eyebrow block text-cream/75">
-                Subscribe to the {site.name} Journal
+                Subscribe to {site.name} Journal
               </label>
               <div className="flex items-end gap-4 border-b border-cream/40 pb-2 focus-within:border-ember">
                 <input

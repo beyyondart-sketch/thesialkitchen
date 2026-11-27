@@ -32,7 +32,7 @@ export const scroller: { lenis: import("lenis").default | null } = { lenis: null
 
 /** Intro (preloader) state so hero animations can wait for it */
 export const intro = {
-  done: false,
+  done: true,
   finish() {
     this.done = true;
     window.dispatchEvent(new Event("mehfil:intro-done"));

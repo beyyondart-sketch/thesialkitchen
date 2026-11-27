@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { gsap, useGSAP, MQ, intro, scroller } from "@/lib/gsap";
+import { gsap, useGSAP, MQ, scroller } from "@/lib/gsap";
 import { site, navigation, reserveHref, orderHref } from "@/config/site";
 import { getImage } from "@/content/images";
 import { TLink } from "@/components/ui/TLink";
@@ -35,13 +35,11 @@ export function Navbar() {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
         const items = el.querySelectorAll("[data-header-reveal]");
-        return intro.onDone(() => {
-          gsap.fromTo(
-            items,
-            { y: -16, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.08, ease: "power3.out" },
-          );
-        });
+        gsap.fromTo(
+          items,
+          { y: -16, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.08, ease: "power3.out" },
+        );
       });
     },
     { scope: headerRef },
@@ -157,7 +155,14 @@ export function Navbar() {
               width={1024}
               height={341}
               priority
-              className="h-11 w-auto shrink-0 object-contain transition-transform duration-500 group-hover:scale-105 sm:h-12 lg:h-14"
+              className={cn(
+                "h-11 w-auto shrink-0 object-contain transition-all duration-500 group-hover:scale-105 sm:h-12 lg:h-14",
+                open
+                  ? "brightness-0 invert"
+                  : isDarkTop && !scrolled
+                    ? "brightness-125 drop-shadow-[0_1px_10px_rgba(245,233,218,0.28)]"
+                    : "",
+              )}
             />
           </TLink>
 
@@ -258,7 +263,7 @@ export function Navbar() {
         role="dialog"
         aria-modal="true"
         aria-label="Site navigation"
-        className="fixed inset-0 z-[91] hidden overflow-y-auto bg-cherry text-cream"
+        className="fixed inset-0 z-[91] hidden overflow-x-hidden overflow-y-auto bg-cherry text-cream"
       >
         <div className="grain-local" />
         <Rosette className="pointer-events-none absolute -right-28 -top-28 h-[420px] w-[420px] text-cream/10" />
