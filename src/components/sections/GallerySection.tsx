@@ -73,7 +73,7 @@ export function GallerySection({ limit, showFilters = false }: { limit?: number;
           <div>
             <p className="eyebrow mb-3 text-ember">Chapter 05 · Visual Anthology</p>
             <RevealText as="h2" id="gallery-heading" className="display-lg text-cherry">
-              Frames from Spice Affair.
+              Frames from The Sial Kitchen.
             </RevealText>
           </div>
 

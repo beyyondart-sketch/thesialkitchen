@@ -4,7 +4,7 @@ import type { ImageKey } from "./images";
 export type GalleryItem = { image: ImageKey; caption: string; category: "Food" | "Interiors" | "Kitchen" | "Ingredients" | "Gatherings"; span: "tall" | "wide" | "square" };
 
 export const gallery: GalleryItem[] = [
-  { image: "hero-feast", caption: "The Spice Affair table", category: "Food", span: "wide" },
+  { image: "hero-feast", caption: "The Sial Kitchen table", category: "Food", span: "wide" },
   { image: "interior-lighting", caption: "Lantern light", category: "Interiors", span: "tall" },
   { image: "chef-tadka", caption: "The tadka moment", category: "Kitchen", span: "tall" },
   { image: "dish-butter-chicken", caption: "Delhi butter chicken", category: "Food", span: "square" },
@@ -25,7 +25,7 @@ export const experienceChapters: { image: ImageKey; eyebrow: string; title: stri
   { image: "interior-table", eyebrow: "Chapter II · The Table", title: "Set as if for a wedding", text: "Brass thalis, crystal and marigold. Every table is dressed for an occasion — because every evening is one." },
   { image: "chef-tandoor", eyebrow: "Chapter III · The Fire", title: "Where the tandoor glows", text: "Our open kitchen burns at 480°C. Watch breads blister and kebabs char just steps from your seat." },
   { image: "hero-feast", eyebrow: "Chapter IV · The Feast", title: "Dishes arrive like a procession", text: "Copper handis, clay pots and baskets of naan, all placed in the centre — Indian dining, as it was meant to be." },
-  { image: "friends-dining", eyebrow: "Chapter V · The Gathering", title: "And then, the stories begin", text: "At Spice Affair, a great dinner is a gathering of people, warmth and conversation that lasts long after the last plate is cleared." },
+  { image: "friends-dining", eyebrow: "Chapter V · The Gathering", title: "And then, the stories begin", text: "At The Sial Kitchen, a great dinner is a gathering of people, warmth and conversation that lasts long after the last plate is cleared." },
 ];
 
 /** PRIVATE DINING occasions */

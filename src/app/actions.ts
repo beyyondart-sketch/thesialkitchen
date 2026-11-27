@@ -99,5 +99,5 @@ export async function subscribeNewsletter(_prev: FormState, fd: FormData): Promi
   const result = await persist("newsletter_subscribers", { email: parsed.data.email });
   if (result === "demo") return { status: "demo", message: "Demo mode — newsletter isn't connected yet, so you were not subscribed." };
   if (result === "error") return { status: "error", message: "You may already be subscribed, or something went wrong." };
-  return { status: "success", message: "Welcome to Spice Affair. Look out for our next letter." };
+  return { status: "success", message: "Welcome to The Sial Kitchen. Look out for our next letter." };
 }

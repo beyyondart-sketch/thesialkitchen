@@ -254,7 +254,7 @@ export function Footer() {
           <p
             data-footer-brand
             aria-hidden="true"
-            className="select-none text-center font-display text-[11.5vw] uppercase leading-[0.86] tracking-[-0.03em] text-cream/95"
+            className="select-none text-center font-display text-[9.2vw] uppercase leading-[0.86] tracking-[-0.03em] text-cream/95"
           >
             {site.name}
           </p>

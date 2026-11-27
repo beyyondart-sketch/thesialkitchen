@@ -93,7 +93,7 @@ export function StorySection() {
               </p>
 
               <p data-stagger className="text-base leading-relaxed text-cocoa/80">
-                At <em className="italic-serif text-lg text-cherry">Spice Affair</em>, every evening is conceived as an intimate gathering — a celebration of food, warmth and unhurried conversation inspired by the royal courtyards of India. We built our dining room in that image: a place where whole spices are toasted at dawn, dough is slapped onto the blistering walls of a clay tandoor, and copper pots arrive at the table sealed in saffron steam.
+                At <em className="italic-serif text-lg text-cherry">The Sial Kitchen</em>, every evening is conceived as an intimate gathering — a celebration of food, warmth and unhurried conversation inspired by the royal courtyards of India. We built our dining room in that image: a place where whole spices are toasted at dawn, dough is slapped onto the blistering walls of a clay tandoor, and copper pots arrive at the table sealed in saffron steam.
               </p>
 
               <div data-stagger className="pt-3">

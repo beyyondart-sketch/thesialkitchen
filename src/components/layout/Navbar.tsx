@@ -154,10 +154,10 @@ export function Navbar() {
             <Image
               src="/logo.png"
               alt={`${site.name} — ${site.descriptor}`}
-              width={500}
-              height={206}
+              width={1024}
+              height={341}
               priority
-              className="h-12 w-auto shrink-0 object-contain transition-transform duration-500 group-hover:scale-105 sm:h-14 lg:h-16"
+              className="h-11 w-auto shrink-0 object-contain transition-transform duration-500 group-hover:scale-105 sm:h-12 lg:h-14"
             />
           </TLink>
 
